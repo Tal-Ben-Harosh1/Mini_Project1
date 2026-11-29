@@ -7,8 +7,9 @@ This document records how AI tools were used during Mini-Project #1, which tasks
 
 ## 2. Tasks Assisted by AI
 - **Repository & project setup:** Cloned the GitHub repository locally and scaffolded the required submission directory layout (`README.md`, `requirements.txt`, notebooks, `figures/`, `AI_USAGE.md`).
-- **Q1 — Part A (Model Selection & Implementation):** Discussed trade-offs between biophysical differential-equation models and point-process ISI models, implemented three simple biologically grounded spike-train generators (`simulate_regular`, `simulate_irregular`, `simulate_bursting`) with a 2 ms refractory period, and generated a full + zoomed spike-raster preview plot.
-- *(Subsequent sections — Q1 Parts B–D and Q2 — will be logged here as work progresses.)*
+- **Q1 — Part A (Model Selection & Implementation):** Discussed trade-offs between biophysical differential-equation models and point-process ISI models, implemented three simple biologically grounded spike-train generators (`simulate_regular`, `simulate_irregular`, `simulate_bursting`) with a 2 ms refractory period, and generated both a raster preview and a visual action-potential (AP) waveform reconstruction.
+- **Q1 — Part B (Visual & Numerical Analysis):** Implemented `summarize_spike_train` and `compute_short_isi_runs`, generated temporal distribution (raster + 0.1 s binned counts) and ISI distribution + sequential ISI figures, and documented the comparative interpretation.
+- *(Subsequent sections — Q1 Parts C–D and Q2 — will be logged here as work progresses.)*
 
 ## 3. Examples of AI-Generated Code / Suggestions
 - Three clean NumPy simulation functions matching a ~20 Hz target firing rate across all three neuron types while keeping every parameter directly interpretable in seconds (`mean_isi`, `jitter_sd`, `refractory_s`, `intra_isi_mean`, `inter_isi_mean`).
