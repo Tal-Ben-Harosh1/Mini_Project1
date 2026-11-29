@@ -9,7 +9,8 @@ This document records how AI tools were used during Mini-Project #1, which tasks
 - **Repository & project setup:** Cloned the GitHub repository locally and scaffolded the required submission directory layout (`README.md`, `requirements.txt`, notebooks, `figures/`, `AI_USAGE.md`).
 - **Q1 — Part A (Model Selection & Implementation):** Discussed trade-offs between biophysical differential-equation models and point-process ISI models, implemented three simple biologically grounded spike-train generators (`simulate_regular`, `simulate_irregular`, `simulate_bursting`) with a 2 ms refractory period, and generated both a raster preview and a visual action-potential (AP) waveform reconstruction.
 - **Q1 — Part B (Visual & Numerical Analysis):** Implemented `summarize_spike_train` and `compute_short_isi_runs`, generated temporal distribution (raster + 0.1 s binned counts) and ISI distribution + sequential ISI figures, and documented the comparative interpretation.
-- *(Subsequent sections — Q1 Parts C–D and Q2 — will be logged here as work progresses.)*
+- **Q1 — Part C (Validation Suite):** Designed and ran 6 automated PASS/FAIL checks covering temporal bounds/refractory behavior, zero-jitter and deterministic-bursting fidelity, variability sensitivity, theoretical long-duration convergence, duration scaling & edge cases (`0 s`, `0.01 s`, invalid inputs), and seed reproducibility.
+- *(Subsequent sections — Q1 Part D and Q2 — will be logged here as work progresses.)*
 
 ## 3. Examples of AI-Generated Code / Suggestions
 - Three clean NumPy simulation functions matching a ~20 Hz target firing rate across all three neuron types while keeping every parameter directly interpretable in seconds (`mean_isi`, `jitter_sd`, `refractory_s`, `intra_isi_mean`, `inter_isi_mean`).
@@ -22,4 +23,5 @@ This document records how AI tools were used during Mini-Project #1, which tasks
 
 ## 5. Assumptions, Suggestions, or Decisions Challenged / Modified
 - **Simplifying from Izhikevich ODEs to transparent ISI models:** We initially implemented the Izhikevich (2003) 2D differential-equation model with Ornstein–Uhlenbeck synaptic noise. After reviewing the code, I rejected that version because it introduced too many abstract biophysical parameters (`a`, `b`, `c`, `d`, `u`, `tau_syn`, `burn_in`) that were harder to interpret and explain directly. Instead, I chose simpler, biologically grounded ISI models (Gaussian-jitter regular, refractory Poisson irregular, and two-timescale stochastic bursting) that remain organic and realistic while keeping every parameter transparent and easy to test and explain.
-- *(Additional refinements from Q1 Parts B–D and Q2 will be added here.)*
+- **Catching an edge-case warning & tightening validation (Part C):** Running the `0.01 s` edge-case check caught a `RuntimeWarning: Mean of empty slice` in `summarize_spike_train` when the recording was shorter than the `0.1 s` bin width; we fixed the bin guard and made the test treat `RuntimeWarning` as a failure. Questioning why the zero-jitter check (`Check 2`) was needed also revealed an unnecessary `if jitter_sd > 0` shortcut that bypassed `rng.normal` — removing it simplified the code and ensured deterministic tests exercise the real code path.
+- *(Additional refinements from Q1 Part D and Q2 will be added here.)*
